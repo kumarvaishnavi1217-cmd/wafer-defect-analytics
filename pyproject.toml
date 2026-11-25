@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wafervision"
+version = "0.1.0"
+description = "WaferVision: defect pattern analytics for semiconductor wafer maps (MixedWM38)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "scikit-learn>=1.4", "pandas>=2.0", "matplotlib>=3.8", "torch>=2.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5", "gdown>=5"]
+
+[project.scripts]
+wafervision = "wafervision.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["wafervision*"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
