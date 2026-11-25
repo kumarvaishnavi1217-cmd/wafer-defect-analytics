@@ -61,7 +61,9 @@ def test_audit_counts_duplicates_and_invalid_values():
     maps[1, 20, 21] = 3
     report = audit(WaferDataset(maps, ds.labels))
     assert report.n_maps == 75
-    assert report.n_unique_maps == 60 + 2 - 2   # the two edited maps no longer equal their duplicates
+    # 60 distinct maps; editing maps 0 and 1 splits each from its duplicate -> 62 unique
+    assert report.n_unique_maps == 62
+    assert report.n_maps_in_duplicate_groups == 2 * (15 - 2)
     assert report.invalid_value_counts == {3: 3}
     assert report.n_maps_with_invalid_values == 2
     assert report.n_conflicting_duplicate_groups == 0
