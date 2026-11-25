@@ -1,0 +1,17 @@
+{
+  "n_maps": 38015,
+  "n_unique_maps": 36991,
+  "n_maps_in_duplicate_groups": 2047,
+  "n_conflicting_duplicate_groups": 0,
+  "invalid_value_counts": {
+    "3": 214
+  },
+  "n_maps_with_invalid_values": 105,
+  "label_cardinality": {
+    "0": 1000,
+    "1": 7015,
+    "2": 13000,
+    "3": 13000,
+    "4": 4000
+  }
+}
