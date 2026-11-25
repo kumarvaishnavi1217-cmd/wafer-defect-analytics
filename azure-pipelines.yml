@@ -1,0 +1,57 @@
+# Azure DevOps pipeline: lint + unit tests (with coverage published to the run summary)
+trigger:
+  branches:
+    include: [main]
+pr:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  PIP_CACHE_DIR: $(Pipeline.Workspace)/.pip
+
+stages:
+  - stage: Test
+    jobs:
+      - job: lint_and_test
+        strategy:
+          matrix:
+            py311:
+              python.version: "3.11"
+            py312:
+              python.version: "3.12"
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: $(python.version)
+
+          - task: Cache@2
+            inputs:
+              key: 'pip | "$(Agent.OS)" | "$(python.version)" | pyproject.toml'
+              path: $(PIP_CACHE_DIR)
+            displayName: Cache pip
+
+          - script: |
+              python -m pip install --upgrade pip
+              pip install torch --index-url https://download.pytorch.org/whl/cpu
+              pip install -e ".[dev]"
+            displayName: Install
+
+          - script: ruff check .
+            displayName: Lint (ruff)
+
+          - script: pytest --junitxml=test-results.xml --cov=wafervision --cov-report=xml
+            displayName: Unit tests
+
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFiles: test-results.xml
+              testRunTitle: "wafervision py$(python.version)"
+
+          - task: PublishCodeCoverageResults@2
+            condition: succeededOrFailed()
+            inputs:
+              summaryFileLocation: coverage.xml
