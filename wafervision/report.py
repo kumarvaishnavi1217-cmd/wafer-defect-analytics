@@ -29,7 +29,7 @@ def fig_examples(ds):
     names = np.array([combo_name(r) for r in ds.labels])
     picks = list(DEFECT_TYPES) + ["Center+Edge-Ring", "Donut+Scratch", "Edge-Loc+Loc+Scratch",
                                   "Center+Edge-Loc+Loc+Scratch"]
-    fig, axes = plt.subplots(2, 6, figsize=(13, 4.8))
+    fig, axes = plt.subplots(2, 6, figsize=(13, 5.6))
     for ax, combo in zip(axes.ravel(), ["Normal"] + picks[:11]):
         idx = np.flatnonzero(names == combo)
         ax.imshow(ds.maps[idx[0]], cmap=WAFER_CMAP, vmin=0, vmax=2, interpolation="nearest")

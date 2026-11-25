@@ -8,3 +8,4 @@ data/raw/
 data/processed/
 results/models/
 .DS_Store
+results/logs/
