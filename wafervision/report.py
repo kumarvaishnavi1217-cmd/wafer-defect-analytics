@@ -132,6 +132,10 @@ def _ci(t, pct=True):
     return f"{t[0] * f:.2f} [{t[1] * f:.2f}, {t[2] * f:.2f}]"
 
 
+def _p(p: float) -> str:
+    return "< 1e-300" if p == 0 else f"= {p:.2g}"
+
+
 def write_markdown(res, dq_md: str) -> str:
     L = ["# Results", "", (f"Test set: {res['n_test']} wafers, never seen in training or calibration "
          "(duplicate-aware split). 95% bootstrap confidence intervals in brackets."), "",
@@ -143,8 +147,8 @@ def write_markdown(res, dq_md: str) -> str:
         L.append(f"| {n} | {_ci(m['exact_match'])} | {_ci(m['macro_f1'])} | {m['micro_f1']:.4f} | "
                  f"{m['hamming_loss']:.4f} | {m['ece_raw']:.4f} → {m['ece_calibrated']:.4f} | {m['temperature']:.2f} |")
     s = res["significance"]
-    L += ["", (f"McNemar exact test on per-wafer exact match: ensemble vs baseline p = {s['ensemble_vs_baseline_p']:.2e}; "
-          f"ensemble vs single CNN p = {s['ensemble_vs_single_p']:.2e}."), "",
+    L += ["", (f"McNemar exact test on per-wafer exact match: ensemble vs baseline p {_p(s['ensemble_vs_baseline_p'])}; "
+          f"ensemble vs single CNN p {_p(s['ensemble_vs_single_p'])}."), "",
           "## Exact match by number of defects per wafer", "",
           "| Model | " + " | ".join(f"{k} defects" for k in next(iter(res["exact_match_by_n_defects"].values()))) + " |",
           "|---|" + "---:|" * len(next(iter(res["exact_match_by_n_defects"].values())))]

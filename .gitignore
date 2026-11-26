@@ -9,3 +9,4 @@ data/processed/
 results/models/
 .DS_Store
 results/logs/
+results/eval_arrays.npz

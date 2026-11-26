@@ -26,7 +26,26 @@ WaferVision classifies **mixed-type defect patterns on semiconductor wafer maps*
 
 ## Results
 
-> The full evaluation (ensemble training, then calibration, uncertainty and robustness analysis) is running. This section will be updated with the test-set numbers and figures from [results/RESULTS.md](results/RESULTS.md).
+Test set: 5,703 wafers, kept apart by the duplicate-aware split. Probabilities are temperature-scaled on the validation set. 95% bootstrap CIs are in brackets. Full tables: [results/RESULTS.md](results/RESULTS.md).
+
+| Model | Exact match (all 8 labels right) | Macro F1 | Calibration error (ECE) |
+|---|---:|---:|---:|
+| Physics features + gradient boosting | 75.6% [74.5, 76.8] | 93.9% | 0.0026 |
+| CNN (single) | 97.7% [97.3, 98.1] | 98.5% | 0.0012 |
+| CNN + MC dropout (30 passes) | 97.7% [97.3, 98.0] | 98.5% | 0.0013 |
+| **CNN deep ensemble (5 models)** | **97.8% [97.4, 98.1]** | 98.5% | 0.0012 |
+
+**What the numbers say**
+- **Mixed-type defects are where deep learning pays off.** On wafers carrying 3–4 simultaneous defects, the feature baseline drops to about 68–71% exact match while the ensemble keeps 96–97%. The difference is significant (McNemar p < 1e-300).
+- **The ensemble is not more *accurate* than one CNN** (p = 0.44). Its value is **uncertainty**. Epistemic uncertainty (member disagreement) detects wrong predictions with AUROC 0.885. Routing the least confident wafers to review keeps **85.7% of wafers fully automated at 99.5% accuracy**, against 83.3% for a single CNN and 74.9% for MC dropout.
+- **Under measurement noise the ensemble degrades gracefully and says so.** With 2% of dies flipped, accuracy is 96.5% (baseline: 61.4%). Mean epistemic uncertainty rises 18× from clean to 15% noise, and the share of wafers flagged for review grows from 5% to 71%.
+- **Hardest case: Near-full** (87%, but only n = 23 test wafers), followed by combinations involving Loc and Scratch.
+
+<p align="center">
+<img src="results/figures/robustness.png" width="420" alt="Robustness to noise">
+<img src="results/figures/coverage_accuracy.png" width="420" alt="Selective prediction">
+</p>
+<p align="center"><img src="results/figures/radial_profiles.png" width="420" alt="Radial failure signatures"> <img src="results/figures/per_class_f1.png" width="420" alt="Per-class F1"></p>
 
 ## Quickstart
 
